@@ -1,0 +1,10 @@
+- Work only on the approved milestone.
+- Explain architectural decisions before implementation.
+- Do not provision AWS resources without explicit approval.
+- Never expose or commit secrets.
+- Run relevant tests before declaring a task complete.
+- Report failures and unverified assumptions.
+- Keep documentation consistent with verified results.
+- Do not commit or push changes without approval.
+- Use English for code and documentation.
+- Prefer simplicity over unnecessary complexity.
