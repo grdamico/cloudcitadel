@@ -18,3 +18,4 @@ Use **Proposed** while under review. Set **Accepted** after approval, or **Rejec
 - [ADR-008 — Application Port Revision](008-application-port-revision.md)
 - [ADR-009 — Local Container Security Boundary](009-local-container-security-boundary.md)
 - [ADR-010 — Staged Application Deployment and Functional Acceptance](010-staged-application-deployment-and-functional-acceptance.md)
+- [ADR-011 — ECS on Fargate Compute Architecture](011-ecs-on-fargate-compute-architecture.md)

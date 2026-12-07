@@ -45,7 +45,7 @@ Run `bash scripts/local/setup.sh` and `docker compose up --build --wait` from th
 | [M0](docs/milestones/M0.md) | Architecture design and project initialization | Complete |
 | [M1](docs/milestones/M1.md) | Terraform network foundation, security remediation, and final review | Complete per the owner-approved [M2.0 baseline](docs/milestones/M2.0.md). Four approved deferrals remain. Live AWS verification is pending. |
 | [M2](docs/milestones/M2.8.md#human-decision-and-current-status--2026-12-03) | Go REST API and local application testing | Local implementation validated. M2.8 remains open pending upstream remediation and human disposition of UNKNOWN findings. |
-| [M3](docs/milestones/M3.0.md) | Private application deployment | M3.0 approved and closed. Design and local implementation authorized. AWS deployment requires separate approval. |
+| [M3](docs/milestones/M3.0.md) | Private application deployment | M3.0 approved and closed. [M3.1 compute design](docs/milestones/M3.1.md) approved and closed. M3.2 is next for cost and private connectivity design. F01 remains an activation gate. AWS deployment requires separate approval. |
 | [M4](docs/architecture/requirements.md#milestone-security-acceptance-criteria) | Private PostgreSQL integration | Planned. Integrated application acceptance is deferred to M4. |
 | M5 | CloudFront, WAF, and VPC Origins | Planned |
 | M6 | Automated infrastructure and application deployment | Planned |
