@@ -34,15 +34,19 @@ Public subnets have an Internet Gateway route and are reserved for potential fut
 
 AWS, Terraform, Go, PostgreSQL, Docker, and GitHub Actions. The [testing strategy](docs/testing/strategy.md) maps proposed tools to the application and infrastructure checks.
 
+## Local Service Registry
+
+Run `bash scripts/local/setup.sh` and `docker compose up --build --wait` from the repository root. The API is available at `http://127.0.0.1:18080`. Use `docker compose down` to stop the stack and retain PostgreSQL data. [Local setup and validation](docs/milestones/M2.7.md#run-locally)
+
 ## Roadmap
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| M0 | Architecture design and project initialization | Complete |
-| [M1](docs/milestones/M1.md) | Terraform network foundation, security remediation, and final review | Local validation complete. Four approved security deferrals remain. Human approval pending. |
-| M2 | Go REST API and local application testing | Planned |
-| [M3](docs/architecture/requirements.md#milestone-security-acceptance-criteria) | Private application deployment | Planned |
-| [M4](docs/architecture/requirements.md#milestone-security-acceptance-criteria) | Private PostgreSQL integration | Planned |
+| [M0](docs/milestones/M0.md) | Architecture design and project initialization | Complete |
+| [M1](docs/milestones/M1.md) | Terraform network foundation, security remediation, and final review | Complete per the owner-approved [M2.0 baseline](docs/milestones/M2.0.md). Four approved deferrals remain. Live AWS verification is pending. |
+| [M2](docs/milestones/M2.8.md#human-decision-and-current-status--2026-12-03) | Go REST API and local application testing | Local implementation validated. M2.8 remains open pending upstream remediation and human disposition of UNKNOWN findings. |
+| [M3](docs/milestones/M3.0.md) | Private application deployment | M3.0 approved and closed. Design and local implementation authorized. AWS deployment requires separate approval. |
+| [M4](docs/architecture/requirements.md#milestone-security-acceptance-criteria) | Private PostgreSQL integration | Planned. Integrated application acceptance is deferred to M4. |
 | M5 | CloudFront, WAF, and VPC Origins | Planned |
 | M6 | Automated infrastructure and application deployment | Planned |
 | [M7](docs/architecture/requirements.md#milestone-security-acceptance-criteria) | Security and reachability validation | Planned |

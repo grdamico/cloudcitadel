@@ -17,3 +17,4 @@ Use **Proposed** while under review. Set **Accepted** after approval, or **Rejec
 - [ADR-007 — Service Registry Application Architecture](007-service-registry-application-architecture.md)
 - [ADR-008 — Application Port Revision](008-application-port-revision.md)
 - [ADR-009 — Local Container Security Boundary](009-local-container-security-boundary.md)
+- [ADR-010 — Staged Application Deployment and Functional Acceptance](010-staged-application-deployment-and-functional-acceptance.md)
