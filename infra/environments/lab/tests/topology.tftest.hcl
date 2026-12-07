@@ -88,7 +88,7 @@ run "network_topology_and_security" {
   assert {
     condition = alltrue([
       for flow, expected in {
-        alb-to-app = { source = "sg-alb", destination = "sg-app", port = 8080 }
+        alb-to-app = { source = "sg-alb", destination = "sg-app", port = 18080 }
         app-to-db  = { source = "sg-app", destination = "sg-db", port = 5432 }
         } : (
         aws_vpc_security_group_ingress_rule.tier[flow].security_group_id == aws_security_group.tier[expected.destination].id &&

@@ -14,3 +14,6 @@ Use **Proposed** while under review. Set **Accepted** after approval, or **Rejec
 - [ADR-004 — Routing strategy](004-routing-strategy.md)
 - [ADR-005 — Network security strategy](005-network-security-strategy.md)
 - [ADR-006 — Egress strategy](006-egress-strategy.md)
+- [ADR-007 — Service Registry Application Architecture](007-service-registry-application-architecture.md)
+- [ADR-008 — Application Port Revision](008-application-port-revision.md)
+- [ADR-009 — Local Container Security Boundary](009-local-container-security-boundary.md)

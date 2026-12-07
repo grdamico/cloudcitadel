@@ -12,6 +12,8 @@ CIDR-based permissions would grant access based on subnet membership. Security g
 
 ## Decision
 
+[ADR-008](008-application-port-revision.md) supersedes only the original application port below. The active application port is TCP 18080.
+
 Create sg-alb, sg-app, and sg-db. Permit sg-alb to sg-app over TCP 8080 and sg-app to sg-db over TCP 5432, using matching egress and ingress rules with security group references. Keep ALB ingress closed and allow no unrestricted outbound, public SSH, or direct public database access. Retain the default Network ACL and use dedicated groups for future workloads.
 
 The approved identifiers are Terraform keys and AWS `Name` tags. AWS group names use the `cloudcitadel-` prefix because the EC2 API reserves names beginning with `sg-`. [AWS CreateSecurityGroup](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateSecurityGroup.html)

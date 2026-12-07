@@ -9,8 +9,8 @@ locals {
     alb-to-app = {
       source      = "sg-alb"
       destination = "sg-app"
-      port        = 8080
-      description = "ALB (sg-alb) to application (sg-app) over TCP 8080 for API requests and health checks"
+      port        = 18080
+      description = "ALB (sg-alb) to application (sg-app) over TCP 18080 for API requests and health checks"
     }
     app-to-db = {
       source      = "sg-app"

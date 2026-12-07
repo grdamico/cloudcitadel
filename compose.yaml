@@ -1,0 +1,106 @@
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    entrypoint: ["/bin/sh", "/opt/cloudcitadel/db-entrypoint.sh"]
+    command:
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/run/cloudcitadel-tls/server.crt
+      - -c
+      - ssl_key_file=/run/cloudcitadel-tls/server.key
+      - -c
+      - hba_file=/opt/cloudcitadel/pg_hba.conf
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - log_connections=authorization
+    environment:
+      POSTGRES_USER: registry_bootstrap
+      POSTGRES_DB: registry
+      POSTGRES_PASSWORD_FILE: /run/secrets/bootstrap-password
+    secrets: [bootstrap-password, migrate-password, app-password, {source: server-key, target: server.key}, {source: server-crt, target: server.crt}]
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./scripts/local/db-entrypoint.sh:/opt/cloudcitadel/db-entrypoint.sh:ro
+      - ./scripts/local/pg_hba.conf:/opt/cloudcitadel/pg_hba.conf:ro
+      - ./scripts/local/010-roles.sh:/docker-entrypoint-initdb.d/010-roles.sh:ro
+    tmpfs:
+      - /run/cloudcitadel-tls
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "registry_bootstrap", "-d", "registry"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  migrate:
+    image: "${COMPOSE_PROJECT_NAME:-cloudcitadel}-migrate:m2.7"
+    <<: *hardened
+    build:
+      context: ./app
+      target: migrate
+    environment:
+      APP_MODE: container
+      DATABASE_URL_FILE: /run/secrets/migrate-url
+      PGAPPNAME: cloudcitadel-migrate
+    secrets: [migrate-url, {source: ca-crt, target: ca.crt}]
+    networks: [backend]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: "${COMPOSE_PROJECT_NAME:-cloudcitadel}-api:m2.7"
+    <<: *hardened
+    build:
+      context: ./app
+      target: api
+    environment:
+      APP_MODE: container
+      DATABASE_URL_FILE: /run/secrets/app-url
+      PGAPPNAME: cloudcitadel-api
+    secrets: [app-url, {source: ca-crt, target: ca.crt}]
+    ports:
+      - "127.0.0.1:18080:18080"
+    networks: [frontend, backend]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "/healthprobe"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+volumes:
+  db-data:
+
+secrets:
+  bootstrap-password:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/bootstrap-password"
+  migrate-password:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/migrate-password"
+  app-password:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/app-password"
+  server-key:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/server.key"
+  server-crt:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/server.crt"
+  migrate-url:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/migrate-url"
+  app-url:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/app-url"
+  ca-crt:
+    file: "${CLOUDCITADEL_LOCAL_SECRETS:-.cloudcitadel-local}/ca.crt"

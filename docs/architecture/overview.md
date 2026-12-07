@@ -16,7 +16,7 @@ The lab configures one IPv4 VPC in eu-central-1 with DNS support and DNS hostnam
 
 Each tier has a dedicated route table and explicit subnet associations. The public table has a default IPv4 route through the Internet Gateway. The application, database, and VPC main tables have local routes only. The public subnets are reserved for potential egress infrastructure. NAT, Elastic IP addresses, and VPC endpoints are deferred until workload requirements justify them.
 
-The dedicated security groups permit ALB-to-application TCP 8080 and application-to-database TCP 5432 through group references. ALB ingress stays closed until M5, when the listener rule can reference the CloudFront-managed VPC Origin security group. The default Network ACL is retained. Future workloads use the dedicated security groups.
+Under [ADR-008](../adr/008-application-port-revision.md), the dedicated security groups permit ALB-to-application TCP 18080 and application-to-database TCP 5432 through group references. ALB ingress stays closed until M5, when the listener rule can reference the CloudFront-managed VPC Origin security group. The default Network ACL is retained. Future workloads use the dedicated security groups.
 
 Terraform uses local state. AWS infrastructure, workloads, and the public edge have yet to be deployed, and runtime connectivity and security checks remain pending.
 
