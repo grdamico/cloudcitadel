@@ -1,0 +1,35 @@
+Metric,B0 approved baseline,C1 refreshed trixie,C2 alternative Alpine,C3 newer 18.x
+Official tag,docker.io/library/postgres:18.7,docker.io/library/postgres:18.7-trixie,docker.io/library/postgres:18.7-alpine3.24,docker.io/library/postgres:18 resolves to 18.7
+Index / Docker ID,sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,Identical to B0,sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71,No newer official 18.x
+Platform manifest,sha256:32f5fdbf4d27ebe0d4552313126a593400f40b21bff207e43617b2305838bce3,Identical to B0,sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba,N/A
+Platform config,sha256:71351f08f4be0e8675d0c8c35c7613b37a8e247e1a346e87ae06592cfa6e2b63,Identical to B0,sha256:4ea77c7055dec6a632156aa2cd9f1abaaedeba5f812f104f4e9e1ac37363469b,N/A
+PostgreSQL,18.7,18.7,18.7,N/A
+Distribution,Debian 13.8 trixie,Identical to B0,Alpine 3.24.4,N/A
+Platform,linux/amd64,Identical to B0,linux/amd64,N/A
+Image size (bytes),168547714,Identical to B0,120266224,N/A
+CRITICAL,2,Identical to B0,1,N/A
+HIGH,98,Identical to B0,39,N/A
+MEDIUM,158,Identical to B0,44,N/A
+LOW,176,Identical to B0,16,N/A
+UNKNOWN,16,Identical to B0,1,N/A
+Total,450,Identical to B0,101,N/A
+Unique advisories,218,Identical to B0,87,N/A
+Unique affected package identities,75,Identical to B0,8,N/A
+Blocking with fix listed,28,Identical to B0,40,N/A
+Blocking without fix listed,72,Identical to B0,0,N/A
+CVE-2026-6653,Reported,Identical to B0,Corrected upstream lineage observed,N/A
+CVE-2025-68121,Reported,Identical to B0,Reported,N/A
+Candidate-only blocking detections,N/A,N/A,14 cross-ecosystem HIGH instances,N/A
+Verified corrected findings,N/A,N/A,1,N/A
+Unverified baseline-only disappearances,N/A,N/A,388,N/A
+A Bootstrap,PASS,N/A identical,PASS,N/A
+B TLS,PASS,N/A identical,PASS,N/A
+C Roles,PASS,N/A identical,PASS,N/A
+D Migrations,PASS,N/A identical,PASS,N/A
+E CRUD,PASS,N/A identical,PASS,N/A
+F Persistence,PASS,N/A identical,PASS,N/A
+G Recovery,PASS,N/A identical,PASS,N/A
+H Runtime isolation,PASS,N/A identical,PASS,N/A
+Maintenance,Existing Debian layout and vendor rebuild dependency,N/A identical,Alpine and musl build with variant and collation checks before switching,N/A
+Required permanent changes,None,N/A,Human-approved digest and tag switch plus cross-variant validation if ever selected,N/A
+Gate,FAIL,Same result as B0,FAIL,N/A
