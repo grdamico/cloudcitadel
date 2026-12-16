@@ -19,3 +19,12 @@ Use **Proposed** while under review. Set **Accepted** after approval, or **Rejec
 - [ADR-009 — Local Container Security Boundary](009-local-container-security-boundary.md)
 - [ADR-010 — Staged Application Deployment and Functional Acceptance](010-staged-application-deployment-and-functional-acceptance.md)
 - [ADR-011 — ECS on Fargate Compute Architecture](011-ecs-on-fargate-compute-architecture.md)
+
+## Proposed decisions
+
+- [012 · Local-first development](012-local-first-development.md)
+- [013 · AWS Emulator evaluation](013-aws-emulator-evaluation.md)
+- [014 · Environment and state isolation](014-environment-and-state-isolation.md)
+- [015 · Infrastructure and application testing](015-infrastructure-and-application-testing.md)
+- [016 · Fidelity and evidence classification](016-fidelity-and-evidence-classification.md)
+- [017 · Deferred real AWS validation](017-deferred-real-aws-validation.md)

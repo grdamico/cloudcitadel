@@ -52,6 +52,10 @@ Run `bash scripts/local/setup.sh` and `docker compose up --build --wait` from th
 | [M7](docs/architecture/requirements.md#milestone-security-acceptance-criteria) | Security and reachability validation | Planned |
 | M8 | Architecture evaluation, performance testing, and documentation | Planned |
 
+## Local-first experimental workstream
+
+The owner approved the [M3-EXP01 assessment and experimental roadmap](docs/milestones/M3-EXP01.md). AWS Emulator remains a candidate. [M3-EXP02](docs/milestones/M3-EXP02.md#formal-closure) is completed. Phase C is approved and closed. M3-EXP03 has not started and requires separate owner authorization. M3.2 remains the next mainline design milestone. Real AWS deployment is unauthorized.
+
 ## AI-Assisted Development
 
 CloudCitadel follows a human-directed, AI-assisted software engineering workflow. The engineer defines and reviews architectural decisions, requirements, security constraints, and acceptance criteria before implementation. AI coding agents assist with implementation, documentation, and test execution within explicitly approved milestones.
