@@ -32,6 +32,12 @@ terraform.rc
 .env.*
 !.env.example
 .aws/
+# Emulator session files if copied outside the disposable home
+emulator_credentials
+AWS_SHARED_CREDENTIALS_FILE
+AWS_CA_BUNDLE
+AWS_CONFIG_FILE
+**/session/synthetic
 credentials
 credentials.json
 secrets/
