@@ -10,6 +10,12 @@ The target public application path is client → CloudFront with AWS WAF → Clo
 | Application to database | Private RDS PostgreSQL accepts connections from the application tier on the configured database port. | Decide credentials, rotation, TLS, and backup and restore targets. The initial database is planned as Single-AZ. |
 | Deployment to AWS control plane | GitHub Actions exchanges OIDC identity for scoped AWS roles with short-lived credentials. | Decide trust conditions, role boundaries, environment approvals, and Terraform state protection. |
 
+## Experimental validation boundaries
+
+The [EXP03 reconciliation](../milestones/M3-EXP03.md#phase-f--final-reconciliation) covers three fresh 26-item network lifecycles in AWS Emulator v1.0.1285. The [emulator root](../../tests/infrastructure/emulator/network/main.tf) uses a byte-identical copy of the shared network module with session credentials, explicit loopback endpoints, verified TLS, an offline mirror and disposable local state. The disconnected container has no route to the application or AWS. Independent EC2 queries verify configuration and relationships only.
+
+The local Go and PostgreSQL stack remains separate. EXP04 is the proposed next review of application behavior. The [lab root](../../infra/environments/lab/main.tf) remains reserved for its original target. Live routing, filtering, identity and workload claims require separate AWS approval. The [experimental roadmap](../milestones/M3-EXP01.md#evidence-and-roadmap) retains EXP05 for automation design and EXP06 for adoption review.
+
 ## M1.7 Terraform foundation
 
 The lab configures one IPv4 VPC in eu-central-1 with DNS support and DNS hostnames enabled. The 10.50.0.0/22 allocation contains six /26 subnets, with public, private application, and isolated database tiers in each of two Availability Zones. Automatic public IP assignment is disabled throughout. The two-zone layout supports the planned ALB and RDS subnet placement. The initial workload design uses one application replica and a Single-AZ database.

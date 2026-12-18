@@ -54,7 +54,9 @@ Run `bash scripts/local/setup.sh` and `docker compose up --build --wait` from th
 
 ## Local-first experimental workstream
 
-The owner approved the [M3-EXP01 assessment and experimental roadmap](docs/milestones/M3-EXP01.md). AWS Emulator remains a candidate. [M3-EXP02](docs/milestones/M3-EXP02.md#formal-closure) is completed. Phase C is approved and closed. M3-EXP03 has not started and requires separate owner authorization. M3.2 remains the next mainline design milestone. Real AWS deployment is unauthorized.
+The owner approved the [experimental roadmap](docs/milestones/M3-EXP01.md). [M3-EXP02](docs/milestones/M3-EXP02.md#formal-closure) is complete. On 2026-12-18 the owner approved and closed Phases E and F and completed [M3-EXP03](docs/milestones/M3-EXP03.md#formal-closure). The pinned emulator passed 52 Terraform criteria, 20 override checks and three independent lifecycles of all 26 managed network items using the unchanged shared module.
+
+[Outstanding limitations](docs/milestones/M3-EXP03.md#outstanding-risks-and-future-verification) include publisher authentication, interruption recovery and real AWS enforcement. Project-wide AWS Emulator adoption remains subject to M3-EXP06. M3-EXP04 is recommended next and has not started. M3.2 remains the next mainline design milestone. Real AWS deployment is unauthorized.
 
 ## AI-Assisted Development
 
