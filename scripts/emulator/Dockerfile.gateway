@@ -1,0 +1,3 @@
+FROM localhost/cloudcitadel-exp03:phase-b-ed0bdfcbcc89
+COPY --chmod=0444 terraform_init.py gateway.py negative.py vpc.py vpc.tf main.tf /
+ENTRYPOINT ["/usr/local/bin/python3", "-IBu", "/gateway.py"]

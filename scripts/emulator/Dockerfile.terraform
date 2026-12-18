@@ -1,0 +1,6 @@
+FROM localhost/cloudcitadel-exp02:b2-5e15bdec2015
+COPY --chmod=0555 opt/provider-mirror/ /opt/provider-mirror/
+COPY --chmod=0555 opt/terraform/ /opt/terraform/
+COPY --chmod=0555 opt/fixture/ /opt/fixture/
+COPY --chmod=0444 phase_c.py terraform_init.py /
+ENTRYPOINT ["/usr/local/bin/python3", "-IBu", "/terraform_init.py"]

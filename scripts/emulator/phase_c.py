@@ -188,8 +188,9 @@ def run(mode):
     require(not creds.exists() and not ca.exists(), "session files remain")
 
 
-try:
-    run(sys.argv[1])
-except Exception as error:
-    print("STOP", type(error).__name__, str(error) if type(error) is RuntimeError else "")
-    sys.exit(1)
+if __name__ == "__main__":
+    try:
+        run(sys.argv[1])
+    except Exception as error:
+        print("STOP", type(error).__name__, str(error) if type(error) is RuntimeError else "")
+        sys.exit(1)
